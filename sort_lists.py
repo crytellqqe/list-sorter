@@ -37,7 +37,6 @@ def remove_non_numbers_flatten(list_, bool_=True, new_list=False):
                     list_[i] = int(list_[i])
             elif type(list_[i]) in (tuple, list):
                 inner = list(list_[i])
-                del_bool(inner)
                 remove_non_numbers_flatten(inner)
                 list_[i:i+1] = inner
                 i += len(inner)
