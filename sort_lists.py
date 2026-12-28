@@ -8,7 +8,7 @@ def del_bool_from_list(list_):
 
     return "all bool deleted from list"
 
-def del_str(list_):
+def convert_str(list_):
     i = 0
     while i < len(list_):
         try:
