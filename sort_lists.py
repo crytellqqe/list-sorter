@@ -8,7 +8,11 @@ def del_bool(list_):
 
     return None
 
-def remove_non_numbers_flatten(list_, bool_=True):
+# Remove all values from the list that are not numbers.
+# First parameter - your list for removing.
+# Second parameter - should be removed bool from the list (default=True).
+# Third parameter - whether to create and return a new list (default=False).
+def remove_non_numbers_flatten(list_, bool_=True, new_list=False):
     if bool_:
         i = 0
         while i < len(list_):
