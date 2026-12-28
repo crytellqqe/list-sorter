@@ -15,7 +15,9 @@ def del_bool(list_):
 # If you set 'new_list=True' - assign a function to a variable.
 def remove_non_numbers_flatten(list_, bool_=True, new_list=False):
     if new_list:
-        cash_list = list_[:]
+        list_new = list_[:]
+        remove_non_numbers_flatten(list_new, bool_=bool_, new_list=False)
+        return list_new
 
     if bool_:
         i = 0
@@ -46,12 +48,7 @@ def remove_non_numbers_flatten(list_, bool_=True, new_list=False):
         except ValueError:
             list_.pop(i)
     
-    if new_list:
-        cash_list_removed = list_[:]
-        list_[:] = cash_list[:]
-        return cash_list_removed
-    else:
-        return None
+    return None
                 
 
 eggs = [100, "egg", [23, "28.38", "20 abc"], True, None, 20.5, "dick", False, True, "21.03", 20, "hvh", (20, 30, "moms bubs")]
@@ -67,5 +64,6 @@ print(new), print("")
 eggs = [100, "egg", [23, "28.38", "20 abc"], True, None, 20.5, "dick", False, True, "21.03", 20, "hvh", (20, 30, "moms bubs")]
 
 new = remove_non_numbers_flatten(eggs)
-print(eggs), print("")
+print(eggs)
+print(new), print("")
 eggs = [100, "egg", [23, "28.38", "20 abc"], True, None, 20.5, "dick", False, True, "21.03", 20, "hvh", (20, 30, "moms bubs")]
