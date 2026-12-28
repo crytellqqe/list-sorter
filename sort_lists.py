@@ -8,7 +8,27 @@ def del_bool_from_list(list_):
 
     return "all bool deleted from list"
 
+def del_str(list_):
+    i = 0
+    while i < len(list_):
+        try:
+            if type(list_[i]) == str:
+                if float(list_[i]) != int(float(list_[i])):
+                    list_[i] = float(list_[i])
+                else:
+                    list_[i] = int(list_[i])
+            else:
+                i += 1
+        except ValueError:
+                list_.pop(i)
+                
+    return "all str class deleted from list"
+                
+
 eggs = [100, "egg", True, 20.5, "dick", False, True, 20, "hvh"]
 
+print(eggs)
 print(del_bool_from_list(eggs))
+print(eggs)
+print(del_str(eggs))
 print(eggs)
