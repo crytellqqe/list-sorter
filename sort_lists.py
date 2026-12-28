@@ -12,6 +12,7 @@ def del_bool(list_):
 # First parameter - your list for removing.
 # Second parameter - should be removed bool from the list (default=True).
 # Third parameter - whether to create and return a new list (default=False).
+# If you set 'new_list=True' - assign a function to a variable.
 def remove_non_numbers_flatten(list_, bool_=True, new_list=False):
     if new_list:
         cash_list = list_[:]
