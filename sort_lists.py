@@ -17,18 +17,20 @@ def convert_str(list_):
                     list_[i] = float(list_[i])
                 else:
                     list_[i] = int(list_[i])
+            elif type(list_[i]) not in (int, float):
+                list_.pop(i)
             else:
                 i += 1
         except ValueError:
-                list_.pop(i)
+            list_.pop(i)
                 
     return "all str class deleted from list"
                 
 
-eggs = [100, "egg", True, 20.5, "dick", False, True, 20, "hvh"]
+eggs = [100, "egg", True, None, 20.5, "dick", False, True, "21.03", 20, "hvh", (20, 30, "moms bubs")]
 
 print(eggs)
 print(del_bool_from_list(eggs))
 print(eggs)
-print(del_str(eggs))
+print(convert_str(eggs))
 print(eggs)
