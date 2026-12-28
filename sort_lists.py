@@ -21,8 +21,8 @@ def convert_str(list_):
                 inner = list(list_[i])
                 del_bool(inner)
                 convert_str(inner)
-                list_[i] = type(list_[i])(inner)
-                i += 1
+                list_[i:i+1] = inner
+                i += len(inner)
             elif type(list_[i]) not in (int, float):
                 list_.pop(i)
             else:
@@ -30,7 +30,7 @@ def convert_str(list_):
         except ValueError:
             list_.pop(i)
                 
-    return "all str class deleted from list"
+    return "all str class deleted from list, all tuple and list unpacked"
                 
 
 eggs = [100, "egg", [23, "28.38", "20 abc"], True, None, 20.5, "dick", False, True, "21.03", 20, "hvh", (20, 30, "moms bubs")]
