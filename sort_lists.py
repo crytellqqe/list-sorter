@@ -6,9 +6,17 @@ def del_bool(list_):
         else:
             i += 1
 
-    return "all bool deleted from list"
+    return None
 
-def convert_str(list_):
+def convert_str(list_, bool=True):
+    if bool:
+        i = 0
+        while i < len(list_):
+            if type(list_[i]) == bool:
+                list_.pop(i)
+            else:
+                i += 1
+        
     i = 0
     while i < len(list_):
         try:
@@ -30,15 +38,11 @@ def convert_str(list_):
         except ValueError:
             list_.pop(i)
                 
-    return "all str class deleted from list, all tuple and list unpacked"
+    return None
                 
 
 eggs = [100, "egg", [23, "28.38", "20 abc"], True, None, 20.5, "dick", False, True, "21.03", 20, "hvh", (20, 30, "moms bubs")]
 
-print(eggs)
-print("")
-print(del_bool(eggs))
-print(eggs)
-print("")
-print(convert_str(eggs))
-print(eggs)
+print(eggs), print("")
+#del_bool(eggs), print(eggs), print("")
+convert_str(eggs, bool=False), print(eggs)
