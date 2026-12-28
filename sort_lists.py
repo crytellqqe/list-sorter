@@ -8,8 +8,8 @@ def del_bool(list_):
 
     return None
 
-def convert_str(list_, bool=True):
-    if bool:
+def remove_non_numbers_flatten(list_, bool_=True):
+    if bool_:
         i = 0
         while i < len(list_):
             if type(list_[i]) == bool:
@@ -28,7 +28,7 @@ def convert_str(list_, bool=True):
             elif type(list_[i]) in (tuple, list):
                 inner = list(list_[i])
                 del_bool(inner)
-                convert_str(inner)
+                remove_non_numbers_flatten(inner)
                 list_[i:i+1] = inner
                 i += len(inner)
             elif type(list_[i]) not in (int, float):
@@ -45,4 +45,4 @@ eggs = [100, "egg", [23, "28.38", "20 abc"], True, None, 20.5, "dick", False, Tr
 
 print(eggs), print("")
 #del_bool(eggs), print(eggs), print("")
-convert_str(eggs, bool=False), print(eggs)
+remove_non_numbers_flatten(eggs, bool_=False), print(eggs)
