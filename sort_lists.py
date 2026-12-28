@@ -31,7 +31,7 @@ def remove_non_numbers_flatten(list_, bool_=True):
                 remove_non_numbers_flatten(inner)
                 list_[i:i+1] = inner
                 i += len(inner)
-            elif type(list_[i]) not in (int, float):
+            elif type(list_[i]) not in (int, float, bool):
                 list_.pop(i)
             else:
                 i += 1
@@ -45,4 +45,4 @@ eggs = [100, "egg", [23, "28.38", "20 abc"], True, None, 20.5, "dick", False, Tr
 
 print(eggs), print("")
 #del_bool(eggs), print(eggs), print("")
-remove_non_numbers_flatten(eggs, bool_=False), print(eggs)
+remove_non_numbers_flatten(eggs, bool_=True), print(eggs)
