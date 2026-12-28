@@ -1,4 +1,4 @@
-def del_bool_from_list(list_):
+def del_bool(list_):
     i = 0
     while i < len(list_):
         if type(list_[i]) == bool:
@@ -17,6 +17,12 @@ def convert_str(list_):
                     list_[i] = float(list_[i])
                 else:
                     list_[i] = int(list_[i])
+            elif type(list_[i]) in (tuple, list):
+                inner = list(list_[i])
+                del_bool(inner)
+                convert_str(inner)
+                list_[i] = type(list_[i])(inner)
+                i += 1
             elif type(list_[i]) not in (int, float):
                 list_.pop(i)
             else:
@@ -27,10 +33,12 @@ def convert_str(list_):
     return "all str class deleted from list"
                 
 
-eggs = [100, "egg", True, None, 20.5, "dick", False, True, "21.03", 20, "hvh", (20, 30, "moms bubs")]
+eggs = [100, "egg", [23, "28.38", "20 abc"], True, None, 20.5, "dick", False, True, "21.03", 20, "hvh", (20, 30, "moms bubs")]
 
 print(eggs)
-print(del_bool_from_list(eggs))
+print("")
+print(del_bool(eggs))
 print(eggs)
+print("")
 print(convert_str(eggs))
 print(eggs)
