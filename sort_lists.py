@@ -37,7 +37,7 @@ def remove_non_numbers_flatten(list_, bool_=True, new_list=False):
                     list_[i] = int(list_[i])
             elif type(list_[i]) in (tuple, list):
                 inner = list(list_[i])
-                remove_non_numbers_flatten(inner)
+                remove_non_numbers_flatten(inner, bool_=bool_)
                 list_[i:i+1] = inner
                 i += len(inner)
             elif type(list_[i]) not in (int, float, bool):
@@ -50,19 +50,19 @@ def remove_non_numbers_flatten(list_, bool_=True, new_list=False):
     return None
                 
 
-eggs = [100, "egg", [23, "28.38", "20 abc"], True, None, 20.5, "dick", False, True, "21.03", 20, "hvh", (20, 30, "moms bubs")]
+eggs = [100, "egg", [23, "28.38", "20 abc"], True, None, 20.5, "dick", False, True, "21.03", 20, "hvh", (20, 30, "moms bubs"), (True, None, 18.2, "20", "shit")]
 
 print(eggs), print("")
 
 del_bool(eggs), print(eggs), print("")
-eggs = [100, "egg", [23, "28.38", "20 abc"], True, None, 20.5, "dick", False, True, "21.03", 20, "hvh", (20, 30, "moms bubs")]
+eggs = [100, "egg", [23, "28.38", "20 abc"], True, None, 20.5, "dick", False, True, "21.03", 20, "hvh", (20, 30, "moms bubs"), (True, None, 18.2, "20", "shit")]
 
 new = remove_non_numbers_flatten(eggs, bool_=False, new_list=True)
 print(eggs)
 print(new), print("")
-eggs = [100, "egg", [23, "28.38", "20 abc"], True, None, 20.5, "dick", False, True, "21.03", 20, "hvh", (20, 30, "moms bubs")]
+eggs = [100, "egg", [23, "28.38", "20 abc"], True, None, 20.5, "dick", False, True, "21.03", 20, "hvh", (20, 30, "moms bubs"), (True, None, 18.2, "20", "shit")]
 
 new = remove_non_numbers_flatten(eggs)
 print(eggs)
 print(new), print("")
-eggs = [100, "egg", [23, "28.38", "20 abc"], True, None, 20.5, "dick", False, True, "21.03", 20, "hvh", (20, 30, "moms bubs")]
+eggs = [100, "egg", [23, "28.38", "20 abc"], True, None, 20.5, "dick", False, True, "21.03", 20, "hvh", (20, 30, "moms bubs"), (True, None, 18.2, "20", "shit")]
